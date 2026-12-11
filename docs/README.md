@@ -16,6 +16,7 @@ Dernière mise à jour : 24 novembre 2026.
 | `nettoyage-voiture-domicile-<ville>.html` | Six pages par ville, générées par le même script |
 | `acompte.html`, `reglement.html` | Paiement par Wero ou virement (non indexées) |
 | `outil-carte-cadeau.html` | Outil interne pour éditer une carte cadeau en PDF (non indexé) |
+| `donner-un-avis.html` | Page à envoyer après une prestation (liens courts `/merci` et `/votre-avis`, non indexée). 4 ou 5 étoiles : invitation à publier sur Google. 3 ou moins : formulaire d'amélioration, reçu par e-mail. Le lien Google se règle en haut du script (`GOOGLE_REVIEW_URL`) |
 
 Pour changer un prix ou un texte des pages générées : modifier
 `tools/build_pages.py`, lancer `python3 tools/build_pages.py`, puis valider les

@@ -39,6 +39,16 @@
       "source": "/en/contact",
       "destination": "/contact.html",
       "permanent": true
+    },
+    {
+      "source": "/merci",
+      "destination": "/donner-un-avis.html",
+      "permanent": false
+    },
+    {
+      "source": "/votre-avis",
+      "destination": "/donner-un-avis.html",
+      "permanent": false
     }
   ]
 }

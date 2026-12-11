@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Votre avis — Continental Detailing</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --night: #0E1418; --ink: #1A1A1E; --gold: #B4935A; --paper: #F2F0EA; --line: #E6E3DA; --muted: #6B6B6B; }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; }
+        body { font-family: 'Outfit', system-ui, sans-serif; background: var(--night); color: var(--ink); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; padding: 28px 16px 32px; -webkit-font-smoothing: antialiased; }
+        .logo { height: 74px; width: auto; margin: 6px 0 22px; }
+        .card { width: 100%; max-width: 460px; background: #FFFFFF; border-radius: 26px; padding: 30px 24px 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+        .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+        h1 { font-size: 1.75rem; line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 10px; }
+        p { font-size: 1rem; line-height: 1.55; color: #44444B; margin: 0 0 14px; }
+        .step { display: none; }
+        .step.is-on { display: block; animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+        /* Étoiles */
+        .stars { display: flex; justify-content: center; gap: 6px; margin: 22px 0 8px; }
+        .star { appearance: none; border: 0; background: none; padding: 4px; cursor: pointer; line-height: 0; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); -webkit-tap-highlight-color: transparent; }
+        .star svg { width: 50px; height: 50px; fill: #E6E3DA; transition: fill 0.2s ease; }
+        .star.lit svg { fill: var(--gold); }
+        .star:active { transform: scale(0.86); }
+        .star.pop { animation: pop 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes pop { 40% { transform: scale(1.28) rotate(-6deg); } }
+        .star:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+        .legend { text-align: center; min-height: 1.5em; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+
+        /* Boutons */
+        .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 0 20px; border-radius: 9999px; border: 0; font: inherit; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 0.15s ease, background 0.2s ease; }
+        .btn:active { transform: scale(0.97); }
+        .btn--dark { background: var(--night); color: #FFFFFF; }
+        .btn--dark:disabled { opacity: 0.45; cursor: default; }
+        .btn--ghost { background: none; color: var(--ink); border: 1.5px solid var(--line); margin-top: 10px; }
+        .link { display: block; margin: 16px auto 0; background: none; border: 0; font: inherit; font-size: 0.86rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: center; }
+        .g { width: 20px; height: 20px; flex-shrink: 0; }
+
+        /* Formulaire d'amélioration */
+        .label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 18px 0 9px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip { appearance: none; font: inherit; font-size: 0.9rem; font-weight: 500; padding: 9px 14px; border-radius: 9999px; border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+        .chip:active { transform: scale(0.95); }
+        .chip[aria-pressed="true"] { background: var(--night); border-color: var(--night); color: #FFFFFF; }
+        textarea, input[type="text"], input[type="tel"] { width: 100%; font: inherit; font-size: 1rem; padding: 13px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: #FBFAF7; color: var(--ink); }
+        textarea { min-height: 108px; resize: vertical; }
+        textarea:focus, input:focus { outline: none; border-color: var(--ink); background: #FFFFFF; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .hp { position: absolute; left: -9999px; }
+        .err { color: #9B1C1C; font-size: 0.9rem; margin: 10px 0 0; display: none; }
+        .check { width: 62px; height: 62px; border-radius: 50%; background: #EEF7F0; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+        .check svg { width: 28px; height: 28px; stroke: #15703A; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+        .center { text-align: center; }
+        .foot { margin-top: 22px; font-size: 0.82rem; color: rgba(255, 255, 255, 0.55); text-align: center; }
+        .foot a { color: rgba(255, 255, 255, 0.8); }
+        @media (max-width: 360px) { .star svg { width: 42px; height: 42px; } .row { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) { .step.is-on, .star.pop { animation: none; } }
+    </style>
+</head>
+<body>
+    <a href="/"><img class="logo" src="images/logo_continental_white.webp" alt="Continental Detailing"></a>
+
+    <main class="card">
+        <!-- 1. La note -->
+        <section class="step is-on" id="step-note">
+            <p class="eyebrow">Votre avis compte</p>
+            <h1>Comment s'est passée votre prestation ?</h1>
+            <p>Une seule question pour commencer. Touchez une étoile.</p>
+            <div class="stars" role="radiogroup" aria-label="Votre note sur 5" id="stars"></div>
+            <p class="legend" id="legend" aria-live="polite">&nbsp;</p>
+        </section>
+
+        <!-- 2a. Client satisfait : vers Google -->
+        <section class="step" id="step-google">
+            <p class="eyebrow">Merci beaucoup</p>
+            <h1>Ravi que ça vous ait plu.</h1>
+            <p>Je débute, et chaque avis Google aide d'autres personnes à me faire confiance. Cela prend une minute.</p>
+            <a class="btn btn--dark" id="go-google" href="#" target="_blank" rel="noopener">
+                <svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.900-1.700 3-4.300 3-7.400z"/><path fill="#fff" opacity=".8" d="M12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.600-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600C4.700 19.800 8.100 22 12 22z"/><path fill="#fff" opacity=".6" d="M6.400 14c-.2-.6-.3-1.300-.3-2s.1-1.400.3-2V7.400H3.100C2.400 8.800 2 10.300 2 12s.4 3.200 1.100 4.600L6.400 14z"/><path fill="#fff" opacity=".9" d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900C17 2.900 14.700 2 12 2 8.100 2 4.700 4.200 3.100 7.400L6.400 10c.8-2.300 3-4.100 5.600-4.100z"/></svg>
+                Laisser un avis Google
+            </a>
+            <button type="button" class="link" data-goto="step-form">Je préfère vous écrire directement</button>
+        </section>
+
+        <!-- 2b. Client déçu : axes d'amélioration -->
+        <section class="step" id="step-form">
+            <p class="eyebrow">Merci de votre franchise</p>
+            <h1>Dites-moi ce que je peux améliorer.</h1>
+            <p>Votre message m'arrive directement. Je vous réponds personnellement.</p>
+            <form id="form" novalidate>
+                <span class="label" id="l-axes">Ce qui n'a pas été à la hauteur</span>
+                <div class="chips" id="axes" role="group" aria-labelledby="l-axes"></div>
+
+                <label class="label" for="detail">Que s'est-il passé ?</label>
+                <textarea id="detail" placeholder="Par exemple : des traces sur les vitres, un retard, un siège encore humide…"></textarea>
+
+                <label class="label" for="idee">Qu'aurait-il fallu pour mériter 5 étoiles ?</label>
+                <textarea id="idee" style="min-height:76px" placeholder="Votre suggestion"></textarea>
+
+                <span class="label">Pour que je puisse vous recontacter (facultatif)</span>
+                <div class="row">
+                    <input type="text" id="nom" placeholder="Votre prénom" autocomplete="given-name">
+                    <input type="tel" id="tel" placeholder="Téléphone" autocomplete="tel" inputmode="tel">
+                </div>
+                <input type="text" class="hp" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <p class="err" id="err" role="alert"></p>
+                <button type="submit" class="btn btn--dark" id="send" style="margin-top:20px">Envoyer mon retour</button>
+            </form>
+            <a class="link" id="also-google" href="#" target="_blank" rel="noopener">Je souhaite aussi publier un avis sur Google</a>
+        </section>
+
+        <!-- 3. Merci -->
+        <section class="step center" id="step-merci">
+            <div class="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></div>
+            <h1>Bien reçu, merci.</h1>
+            <p>Je lis votre message et je reviens vers vous si vous avez laissé vos coordonnées. C'est ce genre de retour qui me fait progresser.</p>
+            <a class="btn btn--ghost" href="/">Retour au site</a>
+        </section>
+    </main>
+
+    <p class="foot">Continental Detailing · <a href="tel:+33750875964">07 50 87 59 64</a></p>
+
+    <script>
+    (function () {
+        'use strict';
+        // ── Réglages ──────────────────────────────────────────────────────────
+        // Lien « Rédiger un avis » de la fiche Google Business (g.page/r/…/review).
+        var GOOGLE_REVIEW_URL = '';
+        var WEB3FORMS_KEY = 'fdbf201b-2b59-4b8c-ba99-99b8d048e72c';
+        var SEUIL_GOOGLE = 4; // 4 et 5 étoiles : invitation à publier sur Google
+
+        var LEGENDES = ['', 'Très déçu', 'Déçu', 'Moyen', 'Satisfait', 'Ravi'];
+        var AXES = ['Résultat intérieur', 'Résultat extérieur', 'Ponctualité', 'Durée', 'Communication', 'Prix', 'Autre'];
+        var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.850 5.930 6.500.870-4.750 4.540 1.180 6.460L12 17.300l-5.780 3.100 1.180-6.460L2.650 9.400l6.500-.870z"/></svg>';
+        var note = 0, axes = [];
+        var $ = function (id) { return document.getElementById(id); };
+
+        function show(id) {
+            document.querySelectorAll('.step').forEach(function (s) { s.classList.toggle('is-on', s.id === id); });
+            window.scrollTo(0, 0);
+            var h = $(id).querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+        }
+
+        // Sans lien Google configuré, on ne promet pas un avis public : tout passe par le formulaire.
+        var hasGoogle = /^https:\/\//.test(GOOGLE_REVIEW_URL);
+        ['go-google', 'also-google'].forEach(function (id) { if (hasGoogle) $(id).href = GOOGLE_REVIEW_URL; else $(id).style.display = 'none'; });
+
+        // Étoiles
+        var box = $('stars');
+        for (var i = 1; i <= 5; i++) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'star'; b.dataset.v = i; b.innerHTML = STAR;
+            b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+            b.setAttribute('aria-label', i + (i > 1 ? ' étoiles' : ' étoile') + ' sur 5');
+            box.appendChild(b);
+        }
+        function paint(v) {
+            box.querySelectorAll('.star').forEach(function (s) {
+                var on = +s.dataset.v <= v;
+                s.classList.toggle('lit', on);
+                s.setAttribute('aria-checked', +s.dataset.v === v ? 'true' : 'false');
+            });
+            $('legend').textContent = LEGENDES[v] || ' ';
+        }
+        box.addEventListener('pointerover', function (e) { var s = e.target.closest('.star'); if (s && e.pointerType === 'mouse') paint(+s.dataset.v); });
+        box.addEventListener('pointerleave', function () { paint(note); });
+        box.addEventListener('click', function (e) {
+            var s = e.target.closest('.star'); if (!s) return;
+            note = +s.dataset.v; paint(note);
+            box.querySelectorAll('.star.lit').forEach(function (el, k) { setTimeout(function () { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }, k * 55); });
+            if (navigator.vibrate) { try { navigator.vibrate(10); } catch (err) {} }
+            setTimeout(function () { show(note >= SEUIL_GOOGLE && hasGoogle ? 'step-google' : 'step-form'); }, 650);
+        });
+
+        // Axes d'amélioration
+        AXES.forEach(function (a) {
+            var c = document.createElement('button');
+            c.type = 'button'; c.className = 'chip'; c.textContent = a; c.setAttribute('aria-pressed', 'false');
+            c.addEventListener('click', function () {
+                var on = c.getAttribute('aria-pressed') !== 'true';
+                c.setAttribute('aria-pressed', on ? 'true' : 'false');
+                axes = on ? axes.concat(a) : axes.filter(function (x) { return x !== a; });
+            });
+            $('axes').appendChild(c);
+        });
+
+        // Le message d'erreur disparaît dès que la personne complète le formulaire
+        $('form').addEventListener('input', function () { $('err').style.display = 'none'; });
+        $('axes').addEventListener('click', function () { $('err').style.display = 'none'; });
+
+        document.querySelectorAll('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.goto); }); });
+
+        $('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var err = $('err'), detail = $('detail').value.trim(), idee = $('idee').value.trim();
+            err.style.display = 'none';
+            if ($('site').value) return; // robot
+            if (!axes.length && !detail && !idee) { err.textContent = 'Indiquez au moins un point à améliorer ou écrivez quelques mots.'; err.style.display = 'block'; return; }
+            var btn = $('send'); btn.disabled = true; btn.textContent = 'Envoi…';
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_KEY,
+                    subject: 'Retour client ' + note + '/5 — Continental Detailing',
+                    from_name: 'Page avis',
+                    name: $('nom').value.trim() || 'Client',
+                    message: 'Note : ' + note + '/5\n' +
+                        'À améliorer : ' + (axes.join(', ') || 'non précisé') + '\n\n' +
+                        'Ce qui s\'est passé :\n' + (detail || '—') + '\n\n' +
+                        'Pour mériter 5 étoiles :\n' + (idee || '—') + '\n\n' +
+                        'Prénom : ' + ($('nom').value.trim() || '—') + '\nTéléphone : ' + ($('tel').value.trim() || '—')
+                })
+            }).then(function (r) { return r.json(); }).then(function (d) {
+                if (!d.success) throw new Error('refus');
+                show('step-merci');
+            }).catch(function () {
+                btn.disabled = false; btn.textContent = 'Envoyer mon retour';
+                err.textContent = 'L\'envoi n\'a pas abouti. Réessayez, ou écrivez-moi au 07 50 87 59 64.'; err.style.display = 'block';
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
